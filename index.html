@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <title>EmpowerTruly | Escape the Void. Become Who You Were Meant to Be.</title>
+    <meta name="description" content="A free 7 day protocol and coaching program to help people break isolation, rebuild their mindset, and reconnect with purpose and the people around them.">
+    <link rel="canonical" href="https://www.empowertruly.com/">
+
+    <!-- Open Graph / social preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="EmpowerTruly | Escape the Void. Become Who You Were Meant to Be.">
+    <meta property="og:description" content="A free 7 day protocol and coaching program to help people break isolation, rebuild their mindset, and reconnect with purpose.">
+    <meta property="og:image" content="https://www.empowertruly.com/images/og-cover.jpg">
+    <meta property="og:url" content="https://www.empowertruly.com/">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --ink: #15130F;
+            --panel: #1E1B15;
+            --panel-2: #262119;
+            --bone: #EDE6D8;
+            --steel: #8C8778;
+            --ember: #FF6B35;
+            --ember-dim: #E55A2A;
+            --brass: #B8935A;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        body {
+            background-color: var(--ink);
+            color: var(--bone);
+            font-family: 'Source Serif 4', serif;
+        }
+
+        .font-display { font-family: 'Oswald', sans-serif; letter-spacing: -0.02em; }
+        .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+        ::selection { background: var(--ember); color: var(--ink); }
+
+        a, button { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        /* Visible keyboard focus - accessibility */
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+            outline: 2px solid var(--ember);
+            outline-offset: 3px;
+        }
+
+        .grain {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 80px 80px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.4;
+        }
+
+        .tick-eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.125em;
+            text-transform: uppercase;
+            color: var(--brass);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tick-eyebrow::before { content: '→'; color: var(--ember); }
+
+        .corner-frame {
+            position: relative;
+            border: 1px solid rgba(140, 135, 120, 0.25);
+            border-radius: 1.25rem;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .corner-frame::before, .corner-frame::after {
+            content: ""; position: absolute; width: 20px; height: 20px;
+            border-color: var(--brass); opacity: 0.8; z-index: 10;
+        }
+        .corner-frame::before { top: 8px; left: 8px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 8px; }
+        .corner-frame::after { bottom: 8px; right: 8px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 8px; }
+        .corner-frame:hover { transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4); border-color: var(--ember); }
+        .corner-frame:hover::before, .corner-frame:hover::after { border-color: var(--ember); }
+
+        .photo-frame img { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .corner-frame:hover .photo-frame img { transform: scale(1.05); }
+
+        .btn-ember {
+            background: var(--ember); color: var(--ink);
+            font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.05em; font-weight: 600;
+            border-radius: 0.875rem;
+            box-shadow: 0 10px 15px -3px rgb(255 107 53 / 0.3);
+        }
+        .btn-ember:hover { background: var(--ink); color: var(--ember); transform: translateY(-2px); box-shadow: 0 20px 25px -5px rgb(255 107 53 / 0.4); }
+
+        .btn-outline {
+            border: 1px solid rgba(237, 230, 216, 0.4);
+            color: var(--bone);
+            font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.05em; font-weight: 500;
+            border-radius: 0.875rem;
+        }
+        .btn-outline:hover { border-color: var(--ember); color: var(--ember); background: rgba(255, 107, 53, 0.05); }
+
+        .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-6px); }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.25, 0.1, 0.25, 1); }
+        .reveal.in { opacity: 1; transform: translateY(0); }
+
+        .nav-link { position: relative; }
+        .nav-link:after {
+            content: ''; position: absolute; width: 0; height: 2px; bottom: -2px; left: 0;
+            background-color: var(--ember); transition: width 0.3s ease;
+        }
+        .nav-link:hover:after { width: 100%; }
+
+        /* Honeypot field - hidden from real users, catches bots */
+        .hp-field { position: absolute; left: -9999px; top: -9999px; }
+    </style>
+</head>
+<body class="bg-[#15130F] text-[#EDE6D8] overflow-x-hidden">
+    <div class="grain"></div>
+
+    <!-- NAV -->
+    <nav class="border-b border-white/10 sticky top-0 z-50 bg-[#15130F]/95 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex flex-col leading-none">
+                <span class="font-display font-semibold text-2xl tracking-tighter">EMPOWER<span class="text-[#FF6B35]">TRULY</span></span>
+                <span class="font-mono text-[0.6rem] tracking-widest uppercase text-[#8C8778] mt-1">Enhance Your Human... Align Your Purpose</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-x-10 text-sm font-mono uppercase tracking-widest text-[#8C8778]">
+                <a href="#void" class="nav-link hover:text-[#FF6B35]">The Void</a>
+                <a href="#the-work" class="nav-link hover:text-[#FF6B35]">The Path</a>
+                <a href="#process" class="nav-link hover:text-[#FF6B35]">The Process</a>
+                <a href="#offers" class="nav-link hover:text-[#FF6B35]">Programs</a>
+            </div>
+
+            <a href="#contact" class="btn-ember px-8 py-3.5 text-sm font-semibold inline-flex items-center gap-x-2">
+                <span>START YOUR REBUILD</span>
+                <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="min-h-screen flex items-center relative border-b border-white/10 pt-20">
+        <div class="absolute inset-0 bg-[radial-gradient(at_center,#FF6B3520_0%,transparent_70%)]"></div>
+
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative z-10 py-20">
+            <div class="space-y-10">
+                <div class="tick-eyebrow">ESCAPE THE VOID • BECOME YOUR TRUE SELF</div>
+
+                <h1 class="font-display font-semibold text-6xl md:text-7xl leading-[1.05] tracking-tighter">
+                    Freedom starts<br>with one decision.
+                </h1>
+
+                <p class="text-xl text-[#8C8778] max-w-lg leading-relaxed">
+                    Tired of loneliness, disconnection, and feeling stuck?
+                    Reclaim your power, rebuild your mindset, and create the life you were meant to live.
+                </p>
+
+                <div class="corner-frame bg-[#1E1B15] p-8 max-w-lg">
+                    <div class="mb-8">
+                        <div class="tick-eyebrow mb-3">FREE • 7 DAY PROTOCOL</div>
+                        <h3 class="font-display text-3xl font-semibold tracking-tight mb-3">Escape the Void &amp; Rebuild</h3>
+                        <p class="text-[#8C8778]">Start your transformation today with proven tools to break isolation and reignite purpose.</p>
+                    </div>
+
+                    <form name="lead-magnet" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/thank-you.html" class="space-y-4">
+                        <input type="hidden" name="form-name" value="lead-magnet">
+                        <input type="hidden" name="subject" value="New lead: Escape the Void free protocol signup">
+                        <p class="hp-field" aria-hidden="true">
+                            <label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+                        </p>
+                        <label class="sr-only" for="lm-first-name">First name</label>
+                        <input id="lm-first-name" type="text" name="first-name" placeholder="First name" required
+                               class="w-full px-6 py-5 bg-[#262119] border border-white/10 focus:border-[#FF6B35] rounded-2xl text-sm outline-none">
+                        <label class="sr-only" for="lm-email">Email address</label>
+                        <input id="lm-email" type="email" name="email" placeholder="Your email address" required
+                               class="w-full px-6 py-5 bg-[#262119] border border-white/10 focus:border-[#FF6B35] rounded-2xl text-sm outline-none">
+                        <button type="submit" class="w-full btn-ember py-5 text-base font-semibold tracking-wider">
+                            SEND ME THE FREE PROTOCOL →
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="corner-frame photo-frame overflow-hidden shadow-2xl" style="box-shadow: 0 0 80px rgba(255,107,53,0.25);">
+                    <img src="images/lee-beach.png"
+                         alt="Lee SJ standing on a beach at sunrise"
+                         width="800" height="1000"
+                         fetchpriority="high"
+                         class="w-full h-full object-cover">
+                </div>
+                <div class="mt-6 flex items-center gap-x-4 justify-center lg:justify-start">
+                    <div class="h-px w-12 bg-[#FF6B35]"></div>
+                    <div class="tick-eyebrow text-sm">LEE SJ • FOUNDER</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-xs tracking-widest text-[#8C8778]">
+            <div>SCROLL TO BEGIN</div>
+            <i class="fa-solid fa-chevron-down animate-bounce" aria-hidden="true"></i>
+        </div>
+    </section>
+
+    <!-- THE VOID -->
+    <section id="void" class="max-w-5xl mx-auto px-6 py-28 text-center">
+        <div class="tick-eyebrow justify-center mx-auto mb-6">YOU ARE NOT BROKEN</div>
+        <h2 class="font-display text-5xl md:text-6xl font-semibold tracking-tighter leading-tight max-w-4xl mx-auto">
+            You're stuck in a void of loneliness and quiet isolation.
+        </h2>
+
+        <div class="max-w-2xl mx-auto mt-12 text-lg text-[#8C8778] space-y-8">
+            <p>You've been showing up. You've been grinding. But something vital is missing: real connection, energy, and purpose.</p>
+            <p class="text-[#EDE6D8] font-medium">Loneliness doesn't always look like being alone. It can hide behind success, relationships, and busyness.</p>
+            <p class="text-xl font-semibold text-[#EDE6D8]">One decision can change everything.</p>
+        </div>
+    </section>
+
+    <!-- SIGNAL CHECK -->
+    <section class="bg-[#1E1B15] py-28 border-y border-white/10">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="tick-eyebrow justify-center mx-auto mb-4">SIGNAL CHECK</div>
+                <h2 class="font-display text-4xl md:text-5xl font-semibold tracking-tight">Does any of this sound familiar?</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="corner-frame bg-[#262119] p-9 card-hover">
+                    <i class="fa-solid fa-heart-crack text-3xl text-[#FF6B35] mb-6" aria-hidden="true"></i>
+                    <h3 class="font-display text-2xl font-semibold mb-4">Deep Loneliness</h3>
+                    <p class="text-[#8C8778]">Surrounded by people but still feeling unseen and disconnected.</p>
+                </div>
+                <div class="corner-frame bg-[#262119] p-9 card-hover">
+                    <i class="fa-solid fa-repeat text-3xl text-[#FF6B35] mb-6" aria-hidden="true"></i>
+                    <h3 class="font-display text-2xl font-semibold mb-4">Repeating Patterns</h3>
+                    <p class="text-[#8C8778]">Same habits, same emotional loops, same sense of emptiness.</p>
+                </div>
+                <div class="corner-frame bg-[#262119] p-9 card-hover">
+                    <i class="fa-solid fa-cloud text-3xl text-[#FF6B35] mb-6" aria-hidden="true"></i>
+                    <h3 class="font-display text-2xl font-semibold mb-4">Feeling Numb</h3>
+                    <p class="text-[#8C8778]">Going through the motions with fading hunger for a better life.</p>
+                </div>
+                <div class="corner-frame bg-[#262119] p-9 card-hover">
+                    <i class="fa-solid fa-users-slash text-3xl text-[#FF6B35] mb-6" aria-hidden="true"></i>
+                    <h3 class="font-display text-2xl font-semibold mb-4">Distant Relationships</h3>
+                    <p class="text-[#8C8778]">Growing gaps with your partner, friends, and family.</p>
+                </div>
+                <div class="corner-frame bg-[#262119] p-9 card-hover">
+                    <i class="fa-solid fa-brain text-3xl text-[#FF6B35] mb-6" aria-hidden="true"></i>
+                    <h3 class="font-display text-2xl font-semibold mb-4">Limiting Mindset</h3>
+                    <p class="text-[#8C8778]">Old beliefs and self sabotage holding you back from more.</p>
+                </div>
+                <div class="corner-frame bg-[#262119] p-9 card-hover">
+                    <i class="fa-solid fa-fire text-3xl text-[#FF6B35] mb-6" aria-hidden="true"></i>
+                    <h3 class="font-display text-2xl font-semibold mb-4">Hungry for More</h3>
+                    <p class="text-[#8C8778]">Deep inner knowing that you're capable of a much richer life.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT LEE -->
+    <section class="max-w-6xl mx-auto px-6 py-28">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8">
+                <div class="tick-eyebrow">THE BUILDER</div>
+                <h2 class="font-display text-5xl font-semibold tracking-tight leading-tight">I built this because I lived in the same void.</h2>
+                <div class="space-y-6 text-lg text-[#8C8778]">
+                    <p>I hit rock bottom, lonely, numb, and disconnected despite outward success. Through brutal self honesty and disciplined action, I rebuilt everything.</p>
+                    <p class="text-[#EDE6D8]">EmpowerTruly exists to give you the same path out.</p>
+                </div>
+            </div>
+
+            <div class="corner-frame photo-frame aspect-square overflow-hidden">
+                <img src="images/lee-explaining.png"
+                     alt="Lee SJ in coaching session"
+                     width="800" height="800"
+                     loading="lazy"
+                     class="w-full h-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- THE PATH -->
+    <section id="the-work" class="max-w-7xl mx-auto px-6 py-28 border-t border-white/10">
+        <div class="text-center mb-16">
+            <div class="tick-eyebrow justify-center mx-auto mb-4">THE PATH FORWARD</div>
+            <h2 class="font-display text-4xl md:text-5xl font-semibold tracking-tight max-w-3xl mx-auto">
+                I don't just motivate you.<br>I help you transform.
+            </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="corner-frame bg-[#1E1B15] p-10 card-hover text-center">
+                <i class="fa-solid fa-brain text-4xl mb-8 text-[#FF6B35]" aria-hidden="true"></i>
+                <h3 class="font-display text-2xl font-semibold mb-3">Stronger Mindset</h3>
+                <p class="text-[#8C8778]">Break limiting patterns. Build unshakeable clarity and resilience.</p>
+            </div>
+            <div class="corner-frame bg-[#1E1B15] p-10 card-hover text-center">
+                <i class="fa-solid fa-fire-flame-curved text-4xl mb-8 text-[#FF6B35]" aria-hidden="true"></i>
+                <h3 class="font-display text-2xl font-semibold mb-3">Reignite Your Hunger</h3>
+                <p class="text-[#8C8778]">Rediscover drive and turn progress into daily fulfillment.</p>
+            </div>
+            <div class="corner-frame bg-[#1E1B15] p-10 card-hover text-center">
+                <i class="fa-solid fa-handshake text-4xl mb-8 text-[#FF6B35]" aria-hidden="true"></i>
+                <h3 class="font-display text-2xl font-semibold mb-3">Real Connection</h3>
+                <p class="text-[#8C8778]">Rebuild meaningful relationships with your partner and community.</p>
+            </div>
+            <div class="corner-frame bg-[#1E1B15] p-10 card-hover text-center">
+                <i class="fa-solid fa-arrow-trend-up text-4xl mb-8 text-[#FF6B35]" aria-hidden="true"></i>
+                <h3 class="font-display text-2xl font-semibold mb-3">Lasting Breakthrough</h3>
+                <p class="text-[#8C8778]">Create momentum that compounds across every area of life.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPLORE -->
+    <section id="explore" class="max-w-7xl mx-auto px-6 py-28 border-t border-white/10">
+        <div class="text-center mb-16">
+            <div class="tick-eyebrow justify-center mx-auto mb-4">WHERE I FOCUS</div>
+            <h2 class="font-display text-4xl md:text-5xl font-semibold tracking-tight">Build the life you were meant for</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="corner-frame bg-[#1E1B15] p-10 card-hover">
+                <i class="fa-solid fa-heart-pulse text-4xl mb-6 text-[#FF6B35]" aria-hidden="true"></i>
+                <h3 class="font-display text-2xl font-semibold mb-4">Body Analysis</h3>
+                <p class="text-[#8C8778] leading-relaxed">Personalized physical assessment and nutrition strategy based on your goals and current state.</p>
+            </div>
+            <div class="corner-frame bg-[#1E1B15] p-10 card-hover">
+                <i class="fa-solid fa-brain text-4xl mb-6 text-[#FF6B35]" aria-hidden="true"></i>
+                <h3 class="font-display text-2xl font-semibold mb-4">Mind Analysis</h3>
+                <p class="text-[#8C8778] leading-relaxed">Deep mindset training to align your thoughts, language, and worldview with your highest self.</p>
+            </div>
+            <div class="corner-frame bg-[#1E1B15] p-10 card-hover">
+                <i class="fa-solid fa-list-check text-4xl mb-6 text-[#FF6B35]" aria-hidden="true"></i>
+                <h3 class="font-display text-2xl font-semibold mb-4">Life Systems</h3>
+                <p class="text-[#8C8778] leading-relaxed">Build daily habits and remove friction so your environment supports your growth.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE PROCESS -->
+    <section id="process" class="max-w-5xl mx-auto px-6 py-28 border-t border-white/10">
+        <div class="text-center mb-16">
+            <div class="tick-eyebrow justify-center mx-auto mb-4">HOW IT WORKS</div>
+            <h2 class="font-display text-4xl md:text-5xl font-semibold tracking-tight max-w-3xl mx-auto">A well designed life does not happen by accident.</h2>
+        </div>
+
+        <div class="max-w-2xl mx-auto text-lg text-[#8C8778] space-y-6 mb-20 text-center">
+            <p>The life you want requires structure, intention and a clear plan. Your habits, goals, food, appearance, discipline, self talk and the way you move through the world all matter. None of it is random. Each choice should move you closer to the outcome you say you want.</p>
+            <p class="text-[#EDE6D8] font-medium">When these areas align, you gain clarity, you become calmer, and you start building from the inside out.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-12">
+            <div class="text-center">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#FF6B35] text-[#15130F] font-mono font-bold mb-6">01</div>
+                <h3 class="font-display text-2xl font-semibold mb-3">Choose Your Level</h3>
+                <p class="text-[#8C8778]">Pick the programme that meets you exactly where you are right now.</p>
+            </div>
+            <div class="text-center">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#FF6B35] text-[#15130F] font-mono font-bold mb-6">02</div>
+                <h3 class="font-display text-2xl font-semibold mb-3">Build The Blueprint</h3>
+                <p class="text-[#8C8778]">I design, build, and guide the plan built for the person you are becoming.</p>
+            </div>
+            <div class="text-center">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#FF6B35] text-[#15130F] font-mono font-bold mb-6">03</div>
+                <h3 class="font-display text-2xl font-semibold mb-3">Live It</h3>
+                <p class="text-[#8C8778]">Start your rebuild and step into the life you actually want.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROOF -->
+    <section id="proof" class="max-w-7xl mx-auto px-6 py-28 border-t border-white/10">
+        <div class="text-center mb-16">
+            <div class="tick-eyebrow justify-center mx-auto mb-4">REAL PEOPLE. REAL RESULTS.</div>
+            <h2 class="font-display text-4xl md:text-5xl font-semibold tracking-tight max-w-3xl mx-auto">
+                This isn't theory. This is what happened.
+            </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="corner-frame bg-[#1E1B15] p-8 card-hover flex flex-col h-full">
+                <i class="fa-solid fa-quote-left text-2xl text-[#FF6B35]/50 mb-6" aria-hidden="true"></i>
+                <p class="text-[#EDE6D8] text-sm leading-relaxed flex-1">At 42, obesity and divorce had me trapped in cycles of deep regret and shame. Having a solid plan has given me a renewed sense of purpose and self respect. I'm down 30lbs and rebuilding my life with more confidence, energy and passion.</p>
+                <p class="tick-eyebrow mt-6 text-xs">JOHN, 42</p>
+            </div>
+            <div class="corner-frame bg-[#1E1B15] p-8 card-hover flex flex-col h-full">
+                <i class="fa-solid fa-quote-left text-2xl text-[#FF6B35]/50 mb-6" aria-hidden="true"></i>
+                <p class="text-[#EDE6D8] text-sm leading-relaxed flex-1">Addictions kept me isolated and alone with no real purpose. Lee's raw, patient and energised guidance helped me align with sobriety, truth and integrity.</p>
+                <p class="tick-eyebrow mt-6 text-xs">ADAM, 50</p>
+            </div>
+            <div class="corner-frame bg-[#1E1B15] p-8 card-hover flex flex-col h-full">
+                <i class="fa-solid fa-quote-left text-2xl text-[#FF6B35]/50 mb-6" aria-hidden="true"></i>
+                <p class="text-[#EDE6D8] text-sm leading-relaxed flex-1">From broken home to lost at 38. The program restored my ambitions for life. My self confidence is back. Thank you Lee!</p>
+                <p class="tick-eyebrow mt-6 text-xs">RAJ, 38</p>
+            </div>
+            <div class="corner-frame bg-[#1E1B15] p-8 card-hover flex flex-col h-full">
+                <i class="fa-solid fa-quote-left text-2xl text-[#FF6B35]/50 mb-6" aria-hidden="true"></i>
+                <p class="text-[#EDE6D8] text-sm leading-relaxed flex-1">A shadow of my former self after a breakup at 44. With Lee's guidance and six months dedication, doing practices I've never done before, I'm now confidently leading my new life circumstance with a focused perspective.</p>
+                <p class="tick-eyebrow mt-6 text-xs">JESSICA, 44</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFERS -->
+    <section id="offers" class="bg-[#1E1B15] py-28 border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="tick-eyebrow justify-center mx-auto mb-4">CHOOSE YOUR LEVEL</div>
+                <h2 class="font-display text-4xl md:text-5xl font-semibold tracking-tight">How committed are you to change?</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="corner-frame bg-[#262119] p-8 flex flex-col h-full">
+                    <div class="flex-1">
+                        <div class="font-mono text-xs tracking-widest text-[#B8935A]">LEVEL 01 • FREE</div>
+                        <h3 class="font-display text-2xl font-semibold mt-4 mb-1">Escape the Void</h3>
+                        <p class="text-[#8C8778] text-sm mb-8">Your first step out of isolation.</p>
+                        <ul class="space-y-4 text-sm mb-12">
+                            <li class="flex gap-3"><i class="fa-solid fa-check text-[#FF6B35] mt-0.5" aria-hidden="true"></i> 7 Day Rebuild Protocol</li>
+                            <li class="flex gap-3"><i class="fa-solid fa-check text-[#FF6B35] mt-0.5" aria-hidden="true"></i> Mindset Training Videos</li>
+                            <li class="flex gap-3"><i class="fa-solid fa-check text-[#FF6B35] mt-0.5" aria-hidden="true"></i> Daily Connection Practices</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="btn-outline text-center py-4 block font-semibold">GET FREE KIT</a>
+                </div>
+
+                <div class="corner-frame bg-[#262119] p-8 flex flex-col h-full">
+                    <div class="flex-1">
+                        <div class="font-mono text-xs tracking-widest text-[#B8935A]">LEVEL 02</div>
+                        <h3 class="font-display text-2xl font-semibold mt-4">30 Day Foundation Sprint</h3>
+                        <div class="text-4xl font-display font-semibold my-4">$97</div>
+                        <p class="text-[#8C8778] text-sm mb-8">Fast results. Tangible proof.</p>
+                        <ul class="space-y-4 text-sm mb-12">
+                            <li class="flex gap-3"><i class="fa-solid fa-check text-[#FF6B35] mt-0.5" aria-hidden="true"></i> Daily Protocols</li>
+                            <li class="flex gap-3"><i class="fa-solid fa-check text-[#FF6B35] mt-0.5" aria-hidden="true"></i> Weekly Accountability</li>
+                            <li class="flex gap-3"><i class="fa-solid fa-check text-[#FF6B35] mt-0.5" aria-hidden="true"></i> Progress Tracking</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="btn-outline text-center py-4 block font-semibold">START THE SPRINT</a>
+                </div>
+
+                <div class="corner-frame bg-[#262119] p-8 flex flex-col h-full relative border-2 border-[#FF6B35]">
+                    <div class="absolute -top-3 right-6 bg-[#FF6B35] text-[#15130F] text-xs font-mono px-4 py-1 rounded-full">MOST POPULAR</div>
+                    <div class="flex-1">
+                        <div class="font-mono text-xs tracking-widest text-[#B8935A]">LEVEL 03</div>
+                        <h3 class="font-display text-2xl font-semibold mt-4">Foundation</h3>
+                        <div class="text-4xl font-display font-semibold my-2">$397</div>
+                        <p class="text-xs text-[#8C8778]">or 3 payments of $149</p>
+                        <p class="text-[#8C8778] text-sm mt-8 mb-8">6 months of deep transformation.</p>
+                        <ul class="space-y-4 text-sm mb-12">
+                            <li class="flex gap-3"><i class="fa-solid fa-check text-[#FF6B35] mt-0.5" aria-hidden="true"></i> Weekly 1:1 Coaching</li>
+                            <li class="flex gap-3"><i class="fa-solid fa-check text-[#FF6B35] mt-0.5" aria-hidden="true"></i> Full Accountability</li>
+                            <li class="flex gap-3"><i class="fa-solid fa-check text-[#FF6B35] mt-0.5" aria-hidden="true"></i> Complete Life Rebuild</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="btn-ember text-center py-4 block font-semibold">ENROLL IN FOUNDATION</a>
+                </div>
+
+                <div class="corner-frame bg-[#262119] p-8 flex flex-col h-full">
+                    <div class="flex-1">
+                        <div class="font-mono text-xs tracking-widest text-[#B8935A]">LEVEL 04 • ELITE</div>
+                        <h3 class="font-display text-2xl font-semibold mt-4">Total Liberation</h3>
+                        <div class="text-4xl font-display font-semibold my-2">$597</div>
+                        <p class="text-xs text-[#8C8778]">or 3 payments of $229</p>
+                        <p class="text-[#8C8778] text-sm mt-8 mb-8">Full transformation for those fully committed.</p>
+                        <ul class="space-y-4 text-sm mb-12">
+                            <li class="flex gap-3"><i class="fa-solid fa-check text-[#FF6B35] mt-0.5" aria-hidden="true"></i> Weekly 1:1 Calls</li>
+                            <li class="flex gap-3"><i class="fa-solid fa-check text-[#FF6B35] mt-0.5" aria-hidden="true"></i> <span class="font-semibold text-[#EDE6D8]">Daily Messaging Support</span></li>
+                            <li class="flex gap-3"><i class="fa-solid fa-check text-[#FF6B35] mt-0.5" aria-hidden="true"></i> Deep Personal Work</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="btn-outline text-center py-4 block font-semibold">APPLY FOR TOTAL LIBERATION</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ / GUARANTEE -->
+    <section id="faq" class="max-w-4xl mx-auto px-6 py-28 border-t border-white/10">
+        <div class="text-center mb-16">
+            <div class="tick-eyebrow justify-center mx-auto mb-4">BEFORE YOU DECIDE</div>
+            <h2 class="font-display text-4xl md:text-5xl font-semibold tracking-tight">Straight answers, no sales pitch.</h2>
+        </div>
+
+        <div class="corner-frame bg-[#1E1B15] p-10 mb-12 text-center">
+            <i class="fa-solid fa-shield-halved text-3xl text-[#FF6B35] mb-4" aria-hidden="true"></i>
+            <h3 class="font-display text-2xl font-semibold mb-3">My commitment to you</h3>
+            <p class="text-[#8C8778] max-w-xl mx-auto">Show up, do the work, and message me within 14 days if you don't feel it's the right fit. I'll make it right or refund the program. This isn't a magic pill, it's a serious process for people who are ready to act on it.</p>
+        </div>
+
+        <div class="space-y-6">
+            <div class="corner-frame bg-[#262119] p-8">
+                <h3 class="font-display text-xl font-semibold mb-3">Is this therapy?</h3>
+                <p class="text-[#8C8778]">No. This is coaching: practical, action based mentorship focused on mindset, habits, and connection. If you're dealing with a clinical mental health condition, I'll point you toward a licensed therapist alongside this work, not instead of it.</p>
+            </div>
+            <div class="corner-frame bg-[#262119] p-8">
+                <h3 class="font-display text-xl font-semibold mb-3">What if I don't have much time?</h3>
+                <p class="text-[#8C8778]">The free 7 day protocol takes 15 to 20 minutes a day. The paid programs are built around weekly calls plus daily micro actions, designed to fit around a full time job and family life, not replace them.</p>
+            </div>
+            <div class="corner-frame bg-[#262119] p-8">
+                <h3 class="font-display text-xl font-semibold mb-3">How is this different from a book or podcast?</h3>
+                <p class="text-[#8C8778]">Information isn't your problem, you've likely consumed plenty already. This is direct accountability and a real relationship with someone who's walked the same path, checking in on your actual progress week to week.</p>
+            </div>
+            <div class="corner-frame bg-[#262119] p-8">
+                <h3 class="font-display text-xl font-semibold mb-3">What if it doesn't work for me?</h3>
+                <p class="text-[#8C8778]">Message within 14 days of starting a paid program if you're not seeing it click, and I'll work through it with you directly or refund you. See my commitment above.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section id="contact" class="max-w-2xl mx-auto px-6 py-28 text-center">
+        <div class="tick-eyebrow justify-center mx-auto mb-6">READY TO CHANGE?</div>
+        <h2 class="font-display text-5xl md:text-6xl font-semibold tracking-tighter leading-none mb-8">
+            You're one decision away from a completely different life.
+        </h2>
+        <p class="text-[#8C8778] max-w-md mx-auto mb-12">Tell me where you are. I'll help you choose the right path forward.</p>
+
+        <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/thank-you.html" class="space-y-6">
+            <input type="hidden" name="form-name" value="contact">
+            <input type="hidden" name="subject" value="New enquiry: Main contact form">
+            <p class="hp-field" aria-hidden="true">
+                <label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+            </p>
+            <div class="grid grid-cols-2 gap-4">
+                <label class="sr-only" for="c-name">Your name</label>
+                <input id="c-name" type="text" name="name" placeholder="Your name" required
+                       class="px-6 py-5 bg-[#1E1B15] border border-white/10 focus:border-[#FF6B35] rounded-2xl outline-none">
+                <label class="sr-only" for="c-email">Email address</label>
+                <input id="c-email" type="email" name="email" placeholder="Email address" required
+                       class="px-6 py-5 bg-[#1E1B15] border border-white/10 focus:border-[#FF6B35] rounded-2xl outline-none">
+            </div>
+
+            <label class="sr-only" for="c-offer">Choose your path</label>
+            <select id="c-offer" name="offer" required
+                    class="w-full px-6 py-5 bg-[#1E1B15] border border-white/10 focus:border-[#FF6B35] rounded-2xl outline-none text-[#8C8778]">
+                <option value="" disabled selected>Choose your path...</option>
+                <option value="Free Escape the Void">Free Escape the Void</option>
+                <option value="30-Day Sprint">$97: 30 Day Sprint</option>
+                <option value="Foundation">$397: Foundation</option>
+                <option value="Total Liberation">$597: Total Liberation</option>
+            </select>
+
+            <label class="sr-only" for="c-message">What's holding you back</label>
+            <textarea id="c-message" name="message" rows="6" placeholder="Where are you right now? What's holding you back?" required
+                      class="w-full px-6 py-5 bg-[#1E1B15] border border-white/10 focus:border-[#FF6B35] rounded-3xl outline-none resize-none"></textarea>
+
+            <button type="submit" class="w-full btn-ember py-7 text-lg font-semibold tracking-wider">
+                I'M READY. LET'S BEGIN
+            </button>
+        </form>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="bg-[#1E1B15] py-24 border-t border-white/10">
+        <div class="max-w-2xl mx-auto px-6 text-center">
+            <div class="tick-eyebrow justify-center mx-auto mb-4">STAY CONNECTED</div>
+            <h2 class="font-display text-4xl md:text-5xl font-semibold tracking-tight mb-4">Opt In For Weekly Insights.</h2>
+            <p class="text-[#8C8778] max-w-md mx-auto mb-10">Weekly notes on mindset, discipline, and rebuilding a life with real purpose. No noise, just what actually helps.</p>
+
+            <form name="newsletter" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/thank-you.html" class="space-y-4 max-w-lg mx-auto">
+                <input type="hidden" name="form-name" value="newsletter">
+                <input type="hidden" name="subject" value="New newsletter subscriber">
+                <p class="hp-field" aria-hidden="true">
+                    <label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+                </p>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <label class="sr-only" for="nl-name">Your name</label>
+                    <input id="nl-name" type="text" name="name" placeholder="Your name" required
+                           class="px-6 py-5 bg-[#262119] border border-white/10 focus:border-[#FF6B35] rounded-2xl text-sm outline-none">
+                    <label class="sr-only" for="nl-email">Email address</label>
+                    <input id="nl-email" type="email" name="email" placeholder="Your email address" required
+                           class="px-6 py-5 bg-[#262119] border border-white/10 focus:border-[#FF6B35] rounded-2xl text-sm outline-none">
+                </div>
+                <button type="submit" class="w-full btn-ember px-8 py-5 text-sm font-semibold tracking-wider whitespace-nowrap">
+                    SUBSCRIBE
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-20 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between gap-12">
+                <div>
+                    <span class="font-display font-semibold text-2xl tracking-tighter">EMPOWER<span class="text-[#FF6B35]">TRULY</span></span>
+                    <p class="mt-4 max-w-xs text-sm text-[#8C8778]">Helping people evolve and step into their highest potential.</p>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-12 md:gap-20">
+                    <div>
+                        <p class="uppercase text-xs tracking-widest mb-4 text-[#8C8778]">Legal</p>
+                        <button onclick="toggleDropdown('privacy')" aria-expanded="false" aria-controls="privacy" class="block hover:text-[#FF6B35] mb-2">Privacy</button>
+                        <button onclick="toggleDropdown('terms')" aria-expanded="false" aria-controls="terms" class="block hover:text-[#FF6B35]">Terms</button>
+                    </div>
+                    <div>
+                        <p class="uppercase text-xs tracking-widest mb-4 text-[#8C8778]">Connect</p>
+                        <div class="flex gap-6 text-2xl">
+                            <a href="https://twitter.com/empowertruly" target="_blank" rel="noopener noreferrer" aria-label="EmpowerTruly on X" class="hover:text-[#FF6B35]"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                            <a href="https://instagram.com/empowertruly" target="_blank" rel="noopener noreferrer" aria-label="EmpowerTruly on Instagram" class="hover:text-[#FF6B35]"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                            <a href="https://youtube.com/@empowertruly" target="_blank" rel="noopener noreferrer" aria-label="EmpowerTruly on YouTube" class="hover:text-[#FF6B35]"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="privacy" class="dropdown-content hidden mt-12 text-sm text-[#8C8778] max-w-md">
+                <p class="mb-4">I respect your privacy. Your data is only used to deliver my services and never sold to third parties.</p>
+            </div>
+            <div id="terms" class="dropdown-content hidden mt-12 text-sm text-[#8C8778] max-w-md">
+                <p class="mb-4">All programs are for personal development. Results depend on your effort. Contact me for any concerns.</p>
+            </div>
+
+            <div class="text-center text-xs text-[#8C8778]/60 mt-20 pt-8 border-t border-white/10">
+                © 2026 EmpowerTruly • All Rights Reserved
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleDropdown(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const isHidden = el.classList.toggle('hidden');
+            const btn = document.querySelector(`[aria-controls="${id}"]`);
+            if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+        }
+
+        function initReveal() {
+            const reveals = document.querySelectorAll('.reveal, .corner-frame');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('in');
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach(el => observer.observe(el));
+        }
+
+        window.addEventListener('DOMContentLoaded', initReveal);
+    </script>
+</body>
+</html>
